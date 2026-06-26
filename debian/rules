@@ -11,9 +11,6 @@ PACKAGE = xmlto
 override_dh_auto_configure: configure
 	dh_auto_configure -- \
 	    BASH="/bin/bash" \
-	    GCP="/bin/cp" \
-	    SED="/bin/sed" \
-	    GREP="/bin/grep" \
 	    PAPERCONF="/usr/bin/paperconf" \
 	    DBLATEX="/usr/bin/dblatex" \
 	    FOP="/usr/bin/fop" \

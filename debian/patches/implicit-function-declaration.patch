@@ -1,0 +1,45 @@
+Description: Fix ftbfs with GCC-14 by adding explicit declaration
+Bug-Debian: https://bugs.debian.org/1075673
+Author: Andreas Tille <tille@debian.org>
+Last-Update: Mon, 05 Aug 2024 15:08:41 +0200
+
+--- a/xmlif/xmlif.c
++++ b/xmlif/xmlif.c
+@@ -1151,7 +1151,7 @@ char *yytext;
+ 
+ static char **selections;	/* selection tokens */
+ static int nselections;		/* number of selections */
+-static ifsense;			/* sense of last `if' or unless seen */
++static int ifsense;			/* sense of last `if' or unless seen */
+ static char *attribute;		/* last attribute scanned */
+ 
+ struct stack_t {
+@@ -2632,7 +2632,7 @@ void yyfree (void * ptr )
+ 
+ int yywrap() {exit(0);};
+ 
+-main(int argc, char *argv[])
++void main(int argc, char *argv[])
+ {
+     int i;
+ 
+--- a/xmlif/xmlif.l
++++ b/xmlif/xmlif.l
+@@ -43,7 +43,7 @@
+ 
+ static char **selections;	/* selection tokens */
+ static int nselections;		/* number of selections */
+-static ifsense;			/* sense of last `if' or unless seen */
++static int ifsense;			/* sense of last `if' or unless seen */
+ static char *attribute;		/* last attribute scanned */
+ 
+ struct stack_t {
+@@ -239,7 +239,7 @@ WS		[ \t\n]*
+ 
+ int yywrap() {exit(0);};
+ 
+-main(int argc, char *argv[])
++void main(int argc, char *argv[])
+ {
+     int i;
+ 

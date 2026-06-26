@@ -1,7 +1,7 @@
-Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: xmlto
 Upstream-Contact: Ondrej Vasik <ovasik@redhat.com>
-Source: https://fedorahosted.org/xmlto/
+Source: https://pagure.io/xmlto/
 
 Files: *
 Copyright: 1996-2013 Free Software Foundation, Inc.
